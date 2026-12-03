@@ -20,7 +20,6 @@ import sys
 import urllib.error
 import urllib.request
 
-
 OPENFGA_API_URL = os.environ.get("OPENFGA_API_URL", "http://ayuna-openfga:8080")
 OPENFGA_STORE_NAME = os.environ.get("OPENFGA_STORE_NAME", "ayuna-checkpoint")
 OPENFGA_ENV_FILE = os.environ.get("OPENFGA_ENV_FILE", "/tmp/env/openfga.env")
