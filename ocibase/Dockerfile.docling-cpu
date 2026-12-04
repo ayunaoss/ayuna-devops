@@ -1,7 +1,7 @@
-FROM ghcr.io/docling-project/docling-serve-cpu:v1.32.0
+FROM ghcr.io/docling-project/docling-serve-cpu:v1.41.0
 
 USER root
-# Install the missing connector dependencies 
+# Install the missing connector dependencies
 RUN pip install --upgrade pip && \
     pip install --no-cache-dir \
     office365-rest-python-client \
@@ -9,4 +9,4 @@ RUN pip install --upgrade pip && \
     astrapy
 
 # Revert back to the default app user if necessary
-USER 1001 
+USER 10001

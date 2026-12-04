@@ -26,15 +26,15 @@ echo -e "Setting up models directory at ${models_dir}..."
 mkdir -p "${models_dir}"
 
 echo -e "Setting docling user:group permissions for models directory..."
-sudo chown -R "1001:0" "${models_dir}"
+sudo chown -R "10001:0" "${models_dir}"
 
 echo -e "Copying cached models..."
-docker run ${docker_run_args} ${docling_oci} rsync -zavl /opt/app-root/src/.cache/docling/models/ ${artifacts_path}/ && sync
+docker run "${docker_run_args}" ${docling_oci} rsync -zavl /opt/app-root/src/.cache/docling/models/ ${artifacts_path}/ && sync
 
 echo -e "Cleaning up cached models..."
-docker run ${docker_run_args} ${docling_oci} rm -rf /opt/app-root/src/.cache/docling/models/* && sync
+docker run "${docker_run_args}" ${docling_oci} rm -rf /opt/app-root/src/.cache/docling/models/* && sync
 
 echo -e "Downloading all models..."
-docker run ${docker_run_args} ${docling_oci} ${dl_models_cmd} && sync
+docker run "${docker_run_args}" ${docling_oci} "${dl_models_cmd}" && sync
 
 exit 0
